@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #14050a;
+  --color-wine: #35101c;
+  --color-bordeaux: #7a1f38;
+  --color-rose: #e9a9b4;
+  --color-cream: #f6ead9;
+  --color-candle: #ffc978;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-hand: "Caveat", "Cormorant Garamond", cursive;
+  --font-body: "Manrope", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; background: var(--color-night); }
+body {
+  margin: 0;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.1; text-wrap: balance; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid var(--color-candle); outline-offset: 4px; }
+
+.sky {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, #4a1426 0%, transparent 70%),
+    radial-gradient(ellipse 70% 35% at 0% 45%, #35101c 0%, transparent 70%),
+    radial-gradient(ellipse 70% 35% at 100% 75%, #35101c 0%, transparent 70%),
+    var(--color-night);
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  border-radius: 999px; padding: 1rem 2rem; font-weight: 500;
+  background: linear-gradient(135deg, #f6ead9, #e9a9b4); color: #35101c;
+  box-shadow: 0 0 36px rgb(233 169 180 / .35);
+}
+.btn-ghost {
+  border-radius: 999px; padding: 1rem 2rem;
+  border: 1px solid rgb(246 234 217 / .35); color: var(--color-cream);
+}
+
+.twinkle { animation: twinkle var(--d) ease-in-out var(--delay) infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: .9; transform: scale(1); } }
+
+.float-up { animation: float-up var(--d) linear var(--delay) infinite; opacity: 0; }
+@keyframes float-up {
+  0% { transform: translate(0, 0) rotate(-10deg); opacity: 0; }
+  15% { opacity: var(--o); }
+  80% { opacity: var(--o); }
+  100% { transform: translate(var(--drift), -105vh) rotate(15deg); opacity: 0; }
+}
+
+.bulb { animation: glow 3.2s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+.flame { transform-origin: 50% 100%; transform-box: fill-box; animation: flicker 1.7s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1) skewX(0); }
+  30% { transform: scale(.92, 1.1) skewX(3deg); }
+  65% { transform: scale(1.05, .93) skewX(-3deg); }
+}
+
+.confetti { position: absolute; top: -8vh; animation: fall var(--d) cubic-bezier(.3, .4, .7, 1) var(--delay) forwards; }
+@keyframes fall { to { transform: translate(var(--drift), 118vh) rotate(var(--spin)); } }
+
+.tap-heart { position: fixed; pointer-events: none; z-index: 60; color: var(--color-rose); animation: pop .9s ease-out forwards; }
+@keyframes pop {
+  from { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+  to { transform: translate(-50%, -190%) scale(1.3); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .twinkle, .bulb, .flame { animation: none; }
+  .float-up, .confetti { display: none; }
+}
